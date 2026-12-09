@@ -1,4 +1,4 @@
-import json
+﻿import json
 from datetime import datetime
 import hero
 
@@ -12,6 +12,7 @@ except FileNotFoundError:
 
 gold, enemy = hero.adventure()
 player["gold"] += gold
+player["level"] = hero.level_for(player["gold"])
 player["last_played"] = datetime.now().strftime("%Y-%m-%d %H:%M")
 print(f"You beat a {enemy} and earned {gold} gold.")
 
